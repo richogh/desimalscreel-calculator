@@ -43,7 +43,7 @@ function renderGallery(images, folder, elementId) {
         const name = filename.replace(/\.[^/.]+$/, "");
 
         // Membuat alamat foto
-        const imagePath = `/betta_profile/Content/${folder}/${filename}`;
+        const imagePath = `Content/${folder}/${filename}`;
 
         return `
             <article class="gallery-item">
