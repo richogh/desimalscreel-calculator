@@ -6,14 +6,23 @@
 // Masukkan nama file foto sesuai folder.
 
 const produkImages = [
-    "Nila 57.png",
-    "Nila 79.png",
-    "Nila 912.png",
+    "Bibit Nila Bangkok.png",
+    "Bibit Lele Sangkuriang.png",
+    "Bibit Gurame Soang.png",
+    "Bibit Patin.png",
+    "Bibit Bawal.png",
+    "Ikan Terapi Kaki.png"
 ];
 
 const kolamImages = [
-    "Pengiriman Bisa COD!.jpg",
-    "Kolam Budidaya.jpg",
+    "Kolam Ikan Semen.jpg",
+    "Kolam Ikan Terpal.jpg",
+    "Pengiriman Roda Tiga.jpg",
+    "Pengiriman Motor.jpg",
+    "Packing Nila & Lele.jpg",
+    "Packing Gurame & Nila.jpg",
+    "Packing Lele.jpg",
+    "Packing Ikan Terapi.jpg",
 ];
 
 
