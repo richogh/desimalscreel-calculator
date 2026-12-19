@@ -1,9 +1,14 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap');
 
-/* RESET */
+/* =================================
+   RESET
+================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: 'Lexend', sans-serif;
 }
 
 html {
@@ -12,21 +17,25 @@ html {
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: 'Lexend', sans-serif;
     color: #202020;
-    background: #ffffff;
+    background: #F4F7FA;
     line-height: 1.6;
 }
 
-/* NAVBAR */
+
+/* =================================
+   NAVBAR
+================================= */
+
 .navbar {
     height: 76px;
     padding: 0 8%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: rgba(255,255,255,0.96);
-    border-bottom: 1px solid #eeeeee;
+    background: rgba(241, 245, 249, 0.97);
+    border-bottom: 1px solid #DFE7EF;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -52,7 +61,7 @@ body {
 
 .nav-link {
     text-decoration: none;
-    color: #777;
+    color: #777777;
     font-size: 13px;
     font-weight: 600;
     transition: 0.3s;
@@ -63,14 +72,30 @@ body {
     color: #2563A6;
 }
 
-/* HERO */
+
+/* =================================
+   HERO / HOME
+================================= */
+
 .hero {
     min-height: 530px;
     padding: 100px 12%;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #F1F6FB;
+
+    background:
+        linear-gradient(
+            rgba(23, 59, 99, 0.95),
+            rgba(23, 59, 99, 0.95)
+        ),
+        url("Content/Background/home.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
     position: relative;
     overflow: hidden;
 }
@@ -85,7 +110,7 @@ body {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 3px;
-    color: #2563A6;
+    color: #B9DCFF;
 }
 
 .hero h1 {
@@ -93,19 +118,19 @@ body {
     line-height: 1.1;
     letter-spacing: -3px;
     margin: 18px 0;
-    color: #173B63;
+    color: #F4F7FA;
 }
 
 .hero h2 {
     font-size: 19px;
     font-weight: 500;
-    color: #52718F;
+    color: #DCEBFA;
     margin-bottom: 18px;
 }
 
 .hero p {
     font-size: 14px;
-    color: #777;
+    color: #E8EFF6;
     max-width: 480px;
     line-height: 1.9;
 }
@@ -116,31 +141,38 @@ body {
     align-items: center;
     padding: 14px 23px;
     margin-top: 30px;
-    background: #173B63;
-    color: white;
+    background: #E5EDF5;
+    color: #173B63;
     text-decoration: none;
     font-size: 13px;
+    font-weight: 700;
     transition: 0.3s;
 }
 
 .hero-button:hover {
-    background: #2563A6;
+    background: #D3E2F0;
+    transform: translateY(-2px);
 }
 
 .hero-decoration {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    color: #0b4b8b;
+    color: rgba(244, 247, 250, 0.25);
     font-size: clamp(25px, 4vw, 50px);
     font-weight: 800;
     letter-spacing: -2px;
 }
 
-/* GALLERY SECTION */
+
+/* =================================
+   GALLERY SECTION
+================================= */
+
 .gallery-section {
     padding: 100px 10%;
     scroll-margin-top: 76px;
+    background: #F4F7FA;
 }
 
 .section-heading {
@@ -158,13 +190,21 @@ body {
     color: #173B63;
 }
 
+.section-heading .eyebrow {
+    color: #2563A6;
+}
+
 .section-heading p {
     max-width: 300px;
     font-size: 13px;
-    color: #888;
+    color: #777F89;
 }
 
-/* TWO COLUMN GALLERY */
+
+/* =================================
+   GALLERY GRID
+================================= */
+
 .gallery-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -173,6 +213,7 @@ body {
 
 .gallery-item {
     min-width: 0;
+    overflow: hidden;
 }
 
 .gallery-item img {
@@ -181,12 +222,8 @@ body {
     height: auto;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    background: #F1F6FB;
+    background: #E8EEF4;
     transition: transform 0.4s;
-}
-
-.gallery-item {
-    overflow: hidden;
 }
 
 .gallery-item:hover img {
@@ -201,10 +238,52 @@ body {
     color: #173B63;
 }
 
-/* FOOTER */
+
+/* =================================
+   EMPTY GALLERY
+================================= */
+
+.empty-message {
+    grid-column: 1 / -1;
+    padding: 30px;
+    background: #EAF0F6;
+    color: #52718F;
+    font-size: 13px;
+}
+
+
+/* =================================
+   WHATSAPP CTA BUTTON
+================================= */
+
+.cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 22px;
+    margin-top: 20px;
+    background: #1A9446;
+    color: #F4F7FA;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+.cta-button:hover {
+    background: #147638;
+    transform: translateY(-2px);
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
 footer {
     background: #173B63;
-    color: white;
+    color: #F4F7FA;
     padding: 55px 10% 20px;
 }
 
@@ -230,17 +309,14 @@ footer {
     color: #DCEBFA;
 }
 
-/* EMPTY GALLERY */
-.empty-message {
-    grid-column: 1 / -1;
-    padding: 30px;
-    background: #F1F6FB;
-    color: #52718F;
-    font-size: 13px;
-}
 
-/* RESPONSIVE */
+/* =================================
+   RESPONSIVE / MOBILE
+================================= */
+
 @media (max-width: 650px) {
+
+    /* NAVBAR */
 
     .navbar {
         height: auto;
@@ -263,9 +339,13 @@ footer {
         font-size: 12px;
     }
 
+
+    /* HERO */
+
     .hero {
         min-height: 450px;
         padding: 75px 7%;
+        background-position: center;
     }
 
     .hero-decoration {
@@ -275,6 +355,9 @@ footer {
     .hero h1 {
         letter-spacing: -2px;
     }
+
+
+    /* GALLERY */
 
     .section-heading {
         align-items: flex-start;
@@ -298,36 +381,11 @@ footer {
         font-size: 12px;
     }
 
+
+    /* FOOTER */
+
     footer {
         padding-left: 7%;
         padding-right: 7%;
     }
 }
-
-/* WHATSAPP CTA BUTTON */
-.cta-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px 22px;
-    margin-top: 20px;
-    background: #1a9446;
-    color: #ffffff;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 600;
-    border-radius: 4px;
-    transition: 0.3s;
-}
-
-.cta-button:hover {
-    background: #2563A6;
-    transform: translateY(-2px);
-}
-
-
-
-
-
-
-
