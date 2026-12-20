@@ -3,8 +3,6 @@
    DAFTAR FOTO
 ================================= */
 
-// Masukkan nama file foto sesuai folder.
-
 const produkImages = [
     "Bibit Nila Bangkok.png",
     "Bibit Lele Sangkuriang.png",
@@ -26,7 +24,81 @@ const kolamImages = [
 ];
 
 
+/* =================================
+   DATA PRICELIST
+================================= */
 
+// Ubah nama produk, ukuran, dan harga di sini.
+
+const pricelistData = [
+
+    {
+        nama: "Bibit Nila Merah Bangkok",
+        gambar: "Bibit Nila Bangkok.png",
+
+        daftarHarga: [
+            { ukuran: "7-9", harga: "@700 (min.1rb @600)" },
+            { ukuran: "9-12", harga: "@1000 (min.1rb @900)" },
+            { ukuran: "13-15", harga: "@2000" },
+            { ukuran: "*Min. 100 ekor bisa gratis kirim", harga: "" }
+        ]
+    },
+
+    {
+        nama: "Bibit Lele Sangkuriang",
+        gambar: "Bibit Lele Sangkuriang.png",
+
+        daftarHarga: [
+            { ukuran: "6 cm", harga: "@400 (min.1rb @350)" },
+            { ukuran: "7 cm", harga: "@450 (min.1rb @400)" },
+            { ukuran: "8 cm", harga: "@500 (min.1rb @450)" },
+            { ukuran: "*Min. 200 ekor bisa gratis kirim", harga: "" }
+        ]
+    },
+
+    {
+        nama: "Bibit Gurame Soang",
+        gambar: "Bibit Gurame Soang.png",
+
+        daftarHarga: [
+            { ukuran: "Korek Box", harga: "@4rb (min.100 @3500)" },
+            { ukuran: "*Min. 25 ekor bisa gratis kirim", harga: "" }
+        ]
+    },
+
+    {
+        nama: "Bibit Patin",
+        gambar: "Bibit Patin.png",
+
+        daftarHarga: [
+            { ukuran: "5-6 cm", harga: "@1000" },
+            { ukuran: "7-9 cm", harga: "@1500" },
+            { ukuran: "*Min. 100 ekor bisa gratis kirim", harga: "" }
+        ]
+    },
+
+    {
+        nama: "Bibit Bawal",
+        gambar: "Bibit Bawal.png",
+
+        daftarHarga: [
+            { ukuran: "9-12", harga: "@1500" },
+            { ukuran: "*Min. 100 ekor bisa gratis kirim", harga: "" }
+        ]
+    },
+
+    {
+        nama: "Ikan Terapi Kaki",
+        gambar: "Ikan Terapi Kaki.png",
+
+        daftarHarga: [
+            { ukuran: "Hitam", harga: "100rb isi 150 ekor" },
+            { ukuran: "Kuning", harga: "100rb isi 100 ekor" },
+            { ukuran: "*Beli 100rb bisa gratis kirim", harga: "" }
+        ]
+    }
+
+];
 
 
 /* =================================
@@ -48,10 +120,8 @@ function renderGallery(images, folder, elementId) {
 
     gallery.innerHTML = images.map(filename => {
 
-        // Menghilangkan ekstensi file
         const name = filename.replace(/\.[^/.]+$/, "");
 
-        // Membuat alamat foto
         const imagePath = `Content/${folder}/${filename}`;
 
         return `
@@ -94,40 +164,99 @@ renderGallery(
 
 
 /* =================================
+   FUNGSI MENAMPILKAN PRICELIST
+================================= */
+
+function renderPricelist() {
+
+    const container = document.getElementById("pricelist-container");
+
+    if (!container) return;
+
+    container.innerHTML = pricelistData.map(produk => {
+
+        const imagePath = `Content/Produk/${produk.gambar}`;
+
+        return `
+            <article class="pricelist-item">
+
+                <h3>${produk.nama}</h3>
+
+                <img
+                    src="${imagePath}"
+                    alt="${produk.nama}"
+                    class="pricelist-image"
+                    loading="lazy"
+                    onerror="this.style.display='none'"
+                >
+
+                <div class="pricelist-details">
+
+                    <h4>Daftar Ukuran & Harga</h4>
+
+                    <div class="price-list">
+
+                        ${produk.daftarHarga.map(item => `
+                            <div class="price-row">
+                                <span>${item.ukuran}</span>
+                                <strong>${item.harga}</strong>
+                            </div>
+                        `).join("")}
+
+                    </div>
+
+                </div>
+
+            </article>
+        `;
+
+    }).join("");
+
+}
+
+
+/* =================================
+   TAMPILKAN PRICELIST
+================================= */
+
+renderPricelist();
+
+
+/* =================================
    NAVIGASI AKTIF
 ================================= */
 
 const sections = document.querySelectorAll("main section");
 const navLinks = document.querySelectorAll(".nav-link");
 
-const observer = new IntersectionObserver((entries) => {
+function updateActiveNavigation() {
 
-    entries.forEach(entry => {
+    let currentSection = "";
 
-        if (entry.isIntersecting) {
+    sections.forEach(section => {
 
-            navLinks.forEach(link => {
-                link.classList.remove("active");
+        const sectionTop = section.getBoundingClientRect().top;
 
-                if (
-                    link.getAttribute("href") ===
-                    `#${entry.target.id}`
-                ) {
-                    link.classList.add("active");
-                }
-            });
-
+        if (sectionTop <= 150) {
+            currentSection = section.id;
         }
 
     });
 
-}, {
-    threshold: 0.3
-});
+    navLinks.forEach(link => {
 
-sections.forEach(section => {
-    observer.observe(section);
-});
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === `#${currentSection}`) {
+            link.classList.add("active");
+        }
+
+    });
+
+}
+
+window.addEventListener("scroll", updateActiveNavigation);
+window.addEventListener("load", updateActiveNavigation);
 
 
 /* =================================
